@@ -1,0 +1,25 @@
+stage_2:
+  target: stage2.models.DDT.DiTwDDTHead
+  params:
+    input_size: 16
+    patch_size: 1
+    in_channels: 768
+    hidden_size: [384, 2048]   # ← S uses 384 (enc stream) + 2048 (main DiT)
+    depth: [30, 2]             # ← blocks go up to 29 in your error log
+    num_heads: [6, 16]         # ← head_dim 64 and 128 respectively
+    mlp_ratio: 4.0
+    class_dropout_prob: 0.1
+    num_classes: 1001          # ← your ckpt has 1001 rows
+    use_qknorm: False
+    use_swiglu: True
+    use_rope: True
+    use_rmsnorm: True
+    wo_shift: False
+    use_pos_embed: True
+#  ckpt:  (keep this REMOVED)
+
+misc:
+  latent_size: [768, 16, 16]
+
+#  ckpt:  (intentionally removed)
+# ckpt: models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-S_ep14/stage2_model.pt
